@@ -3,9 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'cadastro_page.dart';
 import 'home.dart';
-import 'login_page.dart';
+import 'login.dart';
 import 'recuperar_senha.dart';
-import 'splash_screen.dart';
 import 'themes/app_theme.dart';
 import 'themes/theme_provider.dart';
 import 'alteracao_senha/trocar_senha.dart';
@@ -30,12 +29,8 @@ class MyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             routerConfig: GoRouter(
-              initialLocation: '/splash',
+              initialLocation: '/login',
               routes: [
-                GoRoute(
-                  path: '/splash',
-                  builder: (context, state) => const SplashScreen(),
-                ),
                 GoRoute(
                   path: '/login',
                   builder: (context, state) => const LoginPage(),

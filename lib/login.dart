@@ -17,7 +17,6 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
-    // Adiciona um listener para reconstruir a UI quando o texto da senha mudar.
     _passwordController.addListener(() {
       if (mounted) setState(() {});
     });
@@ -32,7 +31,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
-    // Estilo de texto para os campos de entrada, adaptável ao tema.
+
+    // Estilo de texto para os campos de entrada.
     final hintStyle = TextStyle(
       fontSize: 18,
       color: Theme.of(context).textTheme.bodyLarge?.color?.withAlpha(153),
@@ -71,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
               Image.asset('assets/images/Icon.png', height: 300),
               const SizedBox(height: 30),
 
-              // Campo de texto para email, CPF ou login.
+              // Campo de texto para email.
               TextField(
                 decoration: InputDecoration(
                   hintText: "Email, CPF ou Login",
@@ -90,7 +90,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 15),
 
-              // Campo de texto para a senha com ícone de visibilidade.
+              // Campo de texto para a senha.
               TextField(
                 controller: _passwordController,
                 obscureText: _isPasswordObscured,
@@ -142,8 +142,16 @@ class _LoginPageState extends State<LoginPage> {
 
               // Botão de Login.
               ElevatedButton(
-                onPressed: () {}, // Ação de login a ser implementada.
+                onPressed: () {},
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.blue[400]
+                      : Colors.grey.shade800,
+
+                  foregroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.black
+                      : Colors.white,
+
                   elevation: 0,
                   padding: const EdgeInsets.all(18),
                   shape: RoundedRectangleBorder(
@@ -156,16 +164,26 @@ class _LoginPageState extends State<LoginPage> {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
-                    color: Theme.of(context).textTheme.labelLarge?.color,
+
+                    color: themeProvider.themeMode == ThemeMode.light
+                        ? Colors.black
+                        : Colors.white,
                   ),
                 ),
               ),
               const SizedBox(height: 10),
-
-              // Botão para criar uma nova conta.
+              // Botão Criar Conta.
               ElevatedButton(
                 onPressed: () => context.go('/cadastro'),
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.blue[400]
+                      : Colors.grey.shade800,
+
+                  foregroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.black
+                      : Colors.white,
+
                   elevation: 0,
                   padding: const EdgeInsets.all(18),
                   shape: RoundedRectangleBorder(
@@ -178,8 +196,49 @@ class _LoginPageState extends State<LoginPage> {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
-                    color: Theme.of(context).textTheme.labelLarge?.color,
+
+                    color: themeProvider.themeMode == ThemeMode.light
+                        ? Colors.black
+                        : Colors.white,
                   ),
+                ),
+              ),
+              const SizedBox(height: 10), // Espaçamento para o novo botão
+              // --- NOVO BOTÃO: ENTRAR COM GOOGLE ---
+              ElevatedButton.icon(
+                onPressed: () {
+                  // Ação de login com Google
+                  debugPrint("Login com Google pressionado");
+                },
+                icon: Image.asset(
+                  'assets/images/google.png', // Certifique-se de ter este ícone
+                  height: 24,
+                ),
+
+                label: const Text(
+                  'Entrar com Google',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+
+                style: ElevatedButton.styleFrom(
+                  // Cor de fundo branca no tema claro, cinza no escuro (estilo Google)
+                  backgroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? const Color.fromARGB(255, 230, 230, 230)
+                      : Colors.grey.shade800,
+                  // Cor do texto oposta ao fundo
+                  foregroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.black
+                      : Colors.white,
+                  elevation: 0,
+                  padding: const EdgeInsets.all(18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    // Borda sutil no modo claro para destacar do fundo branco
+                    side: themeProvider.themeMode == ThemeMode.light
+                        ? BorderSide(color: Colors.grey.shade300)
+                        : BorderSide.none,
+                  ),
+                  minimumSize: const Size(double.infinity, 50),
                 ),
               ),
             ],

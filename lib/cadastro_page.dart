@@ -46,8 +46,15 @@ class _CadastroPageState extends State<CadastroPage> {
         leading: IconButton(
           // Define o ícone de seta para voltar.
           icon: Icon(Icons.arrow_back),
-          // Define a ação a ser executada ao pressionar o ícone (voltar para a tela anterior).
-          onPressed: () => context.pop(),
+          // --- CORREÇÃO AQUI ---
+          // Verifica se pode voltar. Se sim, volta. Se não, vai para o login.
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/login'); // Redireciona para a tela de login
+            }
+          },
         ),
         // Adiciona uma lista de widgets no final da AppBar.
         actions: [
@@ -66,8 +73,10 @@ class _CadastroPageState extends State<CadastroPage> {
                   ? ThemeMode.dark
                   : ThemeMode.light;
               // Solicita ao ThemeProvider que altere o tema, sem ouvir por mudanças aqui.
-              Provider.of<ThemeProvider>(context, listen: false)
-                  .setThemeMode(newMode);
+              Provider.of<ThemeProvider>(
+                context,
+                listen: false,
+              ).setThemeMode(newMode);
             },
           ),
         ],
@@ -112,6 +121,7 @@ class _CadastroPageState extends State<CadastroPage> {
                       : Colors.grey,
                 ),
               ),
+
               // Adiciona um espaço vertical de 40 pixels.
               SizedBox(height: 40),
               // Adiciona um campo de texto para o nome completo.
@@ -134,11 +144,15 @@ class _CadastroPageState extends State<CadastroPage> {
                   // Define a cor de preenchimento com base na cor do card do tema atual.
                   fillColor: Theme.of(context).cardColor,
                   // Define o preenchimento interno do conteúdo do campo.
-                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 20,
+                  ),
                 ),
               ),
               // Adiciona um espaço vertical de 15 pixels.
               SizedBox(height: 15),
+
               // Adiciona um campo de texto para o e-mail.
               TextField(
                 // Define a decoração do campo de texto.
@@ -159,7 +173,10 @@ class _CadastroPageState extends State<CadastroPage> {
                   // Define a cor de preenchimento.
                   fillColor: Theme.of(context).cardColor,
                   // Define o preenchimento interno.
-                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 20,
+                  ),
                 ),
               ),
               // Adiciona um espaço vertical de 15 pixels.
@@ -186,7 +203,10 @@ class _CadastroPageState extends State<CadastroPage> {
                   // Define a cor de preenchimento.
                   fillColor: Theme.of(context).cardColor,
                   // Define o preenchimento interno.
-                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 20,
+                  ),
                   // Adiciona um ícone no final do campo de texto.
                   suffixIcon: IconButton(
                     // Define o ícone com base na visibilidade da senha.
@@ -230,7 +250,10 @@ class _CadastroPageState extends State<CadastroPage> {
                   // Define a cor de preenchimento.
                   fillColor: Theme.of(context).cardColor,
                   // Define o preenchimento interno.
-                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 20,
+                  ),
                   // Adiciona um ícone no final do campo.
                   suffixIcon: IconButton(
                     // Define o ícone com base na visibilidade da confirmação de senha.
@@ -244,7 +267,8 @@ class _CadastroPageState extends State<CadastroPage> {
                       // Atualiza o estado do widget.
                       setState(() {
                         // Inverte o valor da variável de visibilidade.
-                        _isConfirmPasswordObscured = !_isConfirmPasswordObscured;
+                        _isConfirmPasswordObscured =
+                            !_isConfirmPasswordObscured;
                       });
                     },
                   ),
@@ -258,6 +282,13 @@ class _CadastroPageState extends State<CadastroPage> {
                 onPressed: () {},
                 // Define o estilo do botão.
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.blue[400]
+                      : Colors.grey.shade800,
+
+                  foregroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.black
+                      : Colors.white,
                   // Remove a sombra do botão.
                   elevation: 0,
                   // Define o preenchimento interno do botão.
@@ -266,6 +297,7 @@ class _CadastroPageState extends State<CadastroPage> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
+
                   // Define o tamanho mínimo do botão para ocupar toda a largura disponível.
                   minimumSize: Size(double.infinity, 50),
                 ),
