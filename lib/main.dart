@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'cadastro_page.dart';
+import 'cadastro_page/cadastro_page.dart';
 import 'home.dart';
-import 'login.dart';
-import 'recuperar_senha.dart';
+import 'login_page/login.dart';
+import 'recover_senha/recuperar_senha.dart';
 import 'themes/app_theme.dart';
 import 'themes/theme_provider.dart';
 import 'alteracao_senha/trocar_senha.dart';
 import 'alteracao_senha/codigo_email.dart';
+import 'package:condexpress/screen_costumers/costumers_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,11 +31,11 @@ class MyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             routerConfig: GoRouter(
-              initialLocation: '/login',
+              initialLocation: '/costumers',
               routes: [
                 GoRoute(
-                  path: '/login',
-                  builder: (context, state) => const LoginPage(),
+                  path: '/costumers',
+                  builder: (context, state) => const CostumersPage(),
                 ),
                 GoRoute(
                   path: '/home',
@@ -56,6 +57,10 @@ class MyApp extends StatelessWidget {
                   path: '/login',
                   builder: (context, state) =>
                       const CodigoEmailPage(email: '<EMAIL>'),
+                ),
+                GoRoute(
+                  path: '/login',
+                  builder: (context, state) => const LoginPage(),
                 ),
               ],
             ),
