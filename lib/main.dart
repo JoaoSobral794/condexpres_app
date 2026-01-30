@@ -8,6 +8,7 @@ import 'recuperar_senha.dart';
 import 'themes/app_theme.dart';
 import 'themes/theme_provider.dart';
 import 'alteracao_senha/trocar_senha.dart';
+import 'alteracao_senha/codigo_email.dart';
 
 void main() {
   runApp(const MyApp());
@@ -50,6 +51,11 @@ class MyApp extends StatelessWidget {
                 GoRoute(
                   path: '/trocar_senha',
                   builder: (context, state) => const TrocaSenhaPage(),
+                ),
+                GoRoute(
+                  path: '/login',
+                  builder: (context, state) =>
+                      const CodigoEmailPage(email: '<EMAIL>'),
                 ),
               ],
             ),

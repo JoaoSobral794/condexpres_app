@@ -4,7 +4,6 @@ import 'package:condexpress/themes/theme_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-// ignore_for_file: avoid_print
 
 class TrocaSenhaPage extends StatefulWidget {
   const TrocaSenhaPage({super.key});
@@ -133,6 +132,10 @@ class _TrocaSenhaPageState extends State<TrocaSenhaPage> {
                       ElevatedButton(
                         onPressed: () {
                           _enviarTokenPeloPython(_emailController.text);
+                          context.go(
+                            '/codigo-email',
+                            extra: _emailController.text,
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
@@ -178,7 +181,7 @@ class _TrocaSenhaPageState extends State<TrocaSenhaPage> {
     // ATENÇÃO: Mude este URL se estiver usando um celular físico
     final String url = 'http://10.0.2.2:5000/enviar-token';
 
-    print('Iniciando envio de e-mail para $email...');
+    debugPrint('Iniciando envio de e-mail para $email...');
 
     try {
       final response = await http.post(
@@ -189,13 +192,13 @@ class _TrocaSenhaPageState extends State<TrocaSenhaPage> {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
-        print('Sucesso! Resposta da API: ${responseBody['mensagem']}');
+        debugPrint('Sucesso! Resposta da API: ${responseBody['mensagem']}');
       } else {
         final responseBody = jsonDecode(response.body);
-        print('Erro! Resposta da API: ${responseBody['mensagem']}');
+        debugPrint('Erro! Resposta da API: ${responseBody['mensagem']}');
       }
     } catch (e) {
-      print('Uma exceção do Dart ocorreu: $e');
+      debugPrint('Uma exceção do Dart ocorreu: $e');
     }
   }
 }

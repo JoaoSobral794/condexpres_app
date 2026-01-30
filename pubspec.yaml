@@ -36,15 +36,18 @@ dependencies:
   cloud_firestore: ^6.1.0  # O banco de dados NoSQL do Firebase
   cupertino_icons: ^1.0.8
   google_fonts: ^6.3.2
+  go_router: 17.0.1
   path: ^1.9.1
   hive: ^2.2.3
-  hive_flutter: ^1.1.0
-  go_router: ^16.3.0
+  hive_flutter: ^1.1.0  
   http: ^1.5.0
+
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -60,7 +63,7 @@ flutter:
   assets:
     - assets/images/google.png
     - assets/images/Icon.png
-    
+    - assets/images/microsoft.png    
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -87,16 +90,19 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
 dependency_overrides:
   characters: 1.4.1
   flutter_lints: 6.0.0
   lints: 6.0.0
   material_color_utilities: 0.13.0
   meta: 1.17.0
-  test_api: 0.7.7
-  _flutterfire_internals: 1.3.64
-  cloud_firestore_platform_interface: 7.0.4
-  cloud_firestore_web: 5.1.0
-  firebase_core_web: 3.3.0
-  go_router: 17.0.0
+  test_api: 0.7.8
+  _flutterfire_internals: 1.3.65
+  cloud_firestore_platform_interface: 7.0.5
+  cloud_firestore_web: 5.1.1
+  firebase_core_web: 3.3.1
+  go_router: 17.0.1
   crypto: 3.0.7
+  matcher: ^0.12.18
+  flutter_inappwebview: ^6.0.0

@@ -88,7 +88,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 15),
+              const SizedBox(height: 10),
 
               // Campo de texto para a senha.
               TextField(
@@ -138,7 +138,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
 
               // Botão de Login.
               ElevatedButton(
@@ -206,10 +206,7 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 10), // Espaçamento para o novo botão
               // --- NOVO BOTÃO: ENTRAR COM GOOGLE ---
               ElevatedButton.icon(
-                onPressed: () {
-                  // Ação de login com Google
-                  debugPrint("Login com Google pressionado");
-                },
+                onPressed: () {},
                 icon: Image.asset(
                   'assets/images/google.png', // Certifique-se de ter este ícone
                   height: 24,
@@ -217,6 +214,44 @@ class _LoginPageState extends State<LoginPage> {
 
                 label: const Text(
                   'Entrar com Google',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+
+                style: ElevatedButton.styleFrom(
+                  // Cor de fundo branca no tema claro, cinza no escuro (estilo Google)
+                  backgroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? const Color.fromARGB(255, 230, 230, 230)
+                      : Colors.grey.shade800,
+                  // Cor do texto oposta ao fundo
+                  foregroundColor: themeProvider.themeMode == ThemeMode.light
+                      ? Colors.black
+                      : Colors.white,
+                  elevation: 0,
+                  padding: const EdgeInsets.all(18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    // Borda sutil no modo claro para destacar do fundo branco
+                    side: themeProvider.themeMode == ThemeMode.light
+                        ? BorderSide(color: Colors.grey.shade300)
+                        : BorderSide.none,
+                  ),
+                  minimumSize: const Size(double.infinity, 50),
+                ),
+              ),
+
+              const SizedBox(height: 10), // Espaçamento para o novo botão
+
+              ElevatedButton.icon(
+                onPressed: () {
+                  debugPrint('Login com a Microsoft iniciado');
+                },
+                icon: Image.asset(
+                  'assets/images/microsoft.png', // Certifique-se de ter este ícone
+                  height: 30,
+                ),
+
+                label: const Text(
+                  'Entrar com Microsoft',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
 
