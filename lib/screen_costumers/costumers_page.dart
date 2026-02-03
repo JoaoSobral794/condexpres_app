@@ -21,12 +21,16 @@ class _CostumersPageState extends State<CostumersPage> {
       appBar: AppBar(
         actionsPadding: const EdgeInsets.only(right: 110),
         actions: [
-          TextButton(
+          TextButton.icon(
             onPressed: () => context.go('/login'),
-
-            child: const Text(
-              'Minha Localização',
-              style: TextStyle(color: Colors.black),
+            icon: const Icon(Icons.location_on),
+            label: Text('Minha Localização'),
+            style: TextButton.styleFrom(
+              foregroundColor:
+                  Provider.of<ThemeProvider>(context).themeMode ==
+                      ThemeMode.dark
+                  ? Colors.white
+                  : Colors.black,
             ),
           ),
         ],

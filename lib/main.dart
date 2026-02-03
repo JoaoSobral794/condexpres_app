@@ -31,11 +31,11 @@ class MyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             routerConfig: GoRouter(
-              initialLocation: '/costumers',
+              initialLocation: '/login',
               routes: [
                 GoRoute(
-                  path: '/costumers',
-                  builder: (context, state) => const CostumersPage(),
+                  path: '/login',
+                  builder: (context, state) => const LoginPage(),
                 ),
                 GoRoute(
                   path: '/home',
