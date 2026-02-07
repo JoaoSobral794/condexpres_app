@@ -1,3 +1,5 @@
+import 'package:condexpress/screen_costumers/local_page.dart';
+import 'package:condexpress/screen_costumers/notifications.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -8,7 +10,6 @@ import 'recover_senha/recuperar_senha.dart';
 import 'themes/app_theme.dart';
 import 'themes/theme_provider.dart';
 import 'alteracao_senha/trocar_senha.dart';
-import 'alteracao_senha/codigo_email.dart';
 import 'package:condexpress/screen_costumers/costumers_page.dart';
 
 void main() {
@@ -31,10 +32,10 @@ class MyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             routerConfig: GoRouter(
-              initialLocation: '/login',
+              initialLocation: '/Login',
               routes: [
                 GoRoute(
-                  path: '/login',
+                  path: '/Login',
                   builder: (context, state) => const LoginPage(),
                 ),
                 GoRoute(
@@ -54,13 +55,16 @@ class MyApp extends StatelessWidget {
                   builder: (context, state) => const TrocaSenhaPage(),
                 ),
                 GoRoute(
-                  path: '/login',
-                  builder: (context, state) =>
-                      const CodigoEmailPage(email: '<EMAIL>'),
+                  path: '/costumers',
+                  builder: (context, state) => const CostumersPage(),
                 ),
                 GoRoute(
-                  path: '/login',
-                  builder: (context, state) => const LoginPage(),
+                  path: '/notifications',
+                  builder: (context, state) => const NotificationsPage(),
+                ),
+                GoRoute(
+                  path: '/local_page',
+                  builder: (context, state) => const LocalPage(),
                 ),
               ],
             ),

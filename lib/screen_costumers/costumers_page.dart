@@ -22,7 +22,7 @@ class _CostumersPageState extends State<CostumersPage> {
         actionsPadding: const EdgeInsets.only(right: 110),
         actions: [
           TextButton.icon(
-            onPressed: () => context.go('/login'),
+            onPressed: () => context.go('/local_page'),
             icon: const Icon(Icons.location_on),
             label: Text('Minha Localização'),
             style: TextButton.styleFrom(
@@ -34,6 +34,12 @@ class _CostumersPageState extends State<CostumersPage> {
             ),
           ),
         ],
+        leading: IconButton(
+          icon: Icon(Icons.notifications),
+          onPressed: () {
+            context.go('/notifications');
+          },
+        ),
       ),
     );
   }
