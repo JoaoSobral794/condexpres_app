@@ -32,10 +32,10 @@ class MyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             routerConfig: GoRouter(
-              initialLocation: '/Login',
+              initialLocation: '/login',
               routes: [
                 GoRoute(
-                  path: '/Login',
+                  path: '/login',
                   builder: (context, state) => const LoginPage(),
                 ),
                 GoRoute(
