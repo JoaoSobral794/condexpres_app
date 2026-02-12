@@ -22,7 +22,7 @@ def enviar_email(destinatario, assunto, mensagem):
     """Tenta enviar um e-mail e retorna um booleano de sucesso e uma mensagem."""
     smtp_server = 'smtp.gmail.com'
     smtp_port = 587
-    remetente = "jpsilvasobral@gmail.com"
+    remetente = "empresa.condexpres@gmail.com"
 
     # Busca a senha das variáveis de ambiente
     senha = os.getenv("EMAIL_APP_PASSWORD")
